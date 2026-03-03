@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXON™ | Structural Drop 01</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .img-pan {
+            transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .group:hover .img-pan {
+            transform: scale(1.03);
+        }
+
+        /* View Switching Logic */
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        /* Custom Cart Animation */
+        #cart-drawer {
+            transition: opacity 0.5s ease;
+        }
+
+        #cart-content {
+            transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .cart-hidden #cart-content {
+            transform: translateX(100%);
+        }
+
+        /* Custom Cursor for Professional Feel */
+        .cursor-explore {
+            cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='15.5' stroke='black'/%3E%3Cpath d='M12 16H20M20 16L17 13M20 16L17 19' stroke='black'/%3E%3C/svg%3E"), auto;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-black selection:bg-black selection:text-white antialiased">
+
+    <!-- Minimal Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-[100] transition-all duration-700 py-10">
+        <div class="max-w-[1800px] mx-auto px-8 md:px-12 flex justify-between items-center">
+            <button onclick="navigateTo('home')" class="text-xl font-bold tracking-tighter uppercase">
+                AXON<span class="opacity-30">™</span>
+            </button>
+
+            <div class="flex gap-12 items-center text-[10px] font-bold uppercase tracking-[0.3em]">
+                <button onclick="navigateTo('shop')" class="hover:opacity-40 transition-opacity">Archive</button>
+                <button onclick="toggleCart(true)" class="relative group">
+                    <span class="hover:opacity-40 transition-opacity">System</span>
+                    <span id="cart-count" class="ml-1 opacity-30 group-hover:opacity-100 transition-opacity">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Views -->
+    <div id="home-view" class="page-view active">
+        <!-- Minimal Hero with Light Background -->
+        <section class="relative h-[90vh] flex items-center justify-center bg-white overflow-hidden">
+            <div class="absolute inset-0">
+                <!-- High-key technical/architectural image -->
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2400"
+                    class="w-full h-full object-cover grayscale opacity-[0.18]" alt="Hero Background">
+            </div>
+            <div class="relative z-10 text-center reveal">
+                <p class="text-[10px] font-bold uppercase tracking-[0.5em] mb-6 opacity-40">Series One / Prototype</p>
+                <h1 class="text-7xl md:text-[8vw] font-bold tracking-tighter uppercase leading-[0.9] mb-10">
+                    Structural<br />Integrity
+                </h1>
+                <button onclick="navigateTo('shop')"
+                    class="group flex items-center gap-4 mx-auto text-[10px] font-bold uppercase tracking-[0.4em] border-b border-black pb-2 transition-all hover:gap-8">
+                    Access Archive <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Selected Objects -->
+        <section class="py-32 px-8 md:px-12 max-w-[1800px] mx-auto">
+            <div class="flex justify-between items-end mb-20 reveal">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tighter uppercase">Primary Units</h2>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 mt-2">Engineered Layers</p>
+                </div>
+                <button onclick="navigateTo('shop')"
+                    class="text-[10px] font-bold uppercase tracking-[0.3em] opacity-40 hover:opacity-100 transition-opacity">Full
+                    Index</button>
+            </div>
+
+            <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Minimal Brand Section -->
+        <section class="py-48 px-8 bg-stone-50 text-black border-t border-black/5">
+            <div class="max-w-[800px] mx-auto text-center reveal">
+                <h3 class="text-4xl md:text-5xl font-bold tracking-tighter uppercase leading-tight mb-8">Form follows
+                    function. <br />Detail precedes design.</h3>
+                <p class="text-xs text-black/40 uppercase tracking-[0.3em] leading-loose">
+                    AXON develops modular clothing systems. We focus on the intersection of technical performance and
+                    architectural silhouette, creating uniform solutions for the contemporary climate.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <div id="shop-view" class="page-view">
+        <section class="pt-48 pb-32 px-8 md:px-12 max-w-[1800px] mx-auto">
+            <div class="mb-24 reveal">
+                <h2 class="text-6xl md:text-8xl font-bold tracking-tighter uppercase">Archive</h2>
+                <div class="h-[1px] w-full bg-black/5 mt-8"></div>
+            </div>
+            <div id="full-product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </div>
+
+    <div id="checkout-view" class="page-view">
+        <div class="min-h-screen pt-48 pb-24 px-8 max-w-[1200px] mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+                <div class="lg:col-span-7">
+                    <h2 class="text-4xl font-bold tracking-tighter uppercase mb-12">Deployment</h2>
+                    <form onsubmit="handleFinalize(event)" class="space-y-10">
+                        <div class="border-b border-black/10 pb-4">
+                            <label class="text-[9px] font-bold uppercase tracking-widest opacity-30">Identifier</label>
+                            <input type="text" required placeholder="Full Name"
+                                class="w-full bg-transparent py-2 text-xs font-medium outline-none">
+                        </div>
+                        <div class="border-b border-black/10 pb-4">
+                            <label class="text-[9px] font-bold uppercase tracking-widest opacity-30">Contact</label>
+                            <input type="email" required placeholder="Email Address"
+                                class="w-full bg-transparent py-2 text-xs font-medium outline-none">
+                        </div>
+                        <div class="border-b border-black/10 pb-4">
+                            <label class="text-[9px] font-bold uppercase tracking-widest opacity-30">Location</label>
+                            <input type="text" required placeholder="Shipping Address"
+                                class="w-full bg-transparent py-2 text-xs font-medium outline-none">
+                        </div>
+                        <button type="submit"
+                            class="w-full py-6 bg-black text-white text-[10px] font-bold uppercase tracking-[0.3em] hover:opacity-80 transition-opacity">Initialize
+                            Logistics</button>
+                    </form>
+                </div>
+                <div id="checkout-summary" class="lg:col-span-5 bg-[#F9F9F9] p-12 h-fit">
+                    <!-- Injected -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success View -->
+    <div id="success-view" class="page-view">
+        <div class="min-h-screen flex flex-col items-center justify-center p-8 text-center bg-white">
+            <h2 class="text-6xl font-bold tracking-tighter uppercase mb-6">Confirmed</h2>
+            <p class="text-[10px] text-black/40 uppercase tracking-[0.5em] mb-12">Unit deployment initialized.</p>
+            <button onclick="navigateTo('home')"
+                class="text-[10px] font-bold uppercase tracking-[0.4em] border-b border-black pb-1">Exit to Hub</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[300] hidden opacity-0 items-center justify-center p-4">
+        <div class="absolute inset-0 bg-white/95 backdrop-blur-xl" onclick="closeProductModal()"></div>
+        <div class="relative w-full max-w-6xl h-full max-h-[85vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2">
+            <button onclick="closeProductModal()"
+                class="absolute top-8 right-8 z-10 hover:opacity-40 transition-opacity">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+            <div id="modal-image" class="bg-[#F0F0F0] overflow-hidden"></div>
+            <div class="p-12 md:p-20 flex flex-col justify-center bg-white">
+                <p id="modal-category" class="text-[9px] font-bold uppercase tracking-[0.4em] text-black/30 mb-6"></p>
+                <h2 id="modal-name" class="text-5xl font-bold tracking-tighter uppercase mb-8 leading-[0.9]"></h2>
+                <p id="modal-description" class="text-xs text-black/60 leading-relaxed mb-12 max-w-sm"></p>
+
+                <div class="mb-12">
+                    <div class="flex gap-4" id="size-selector">
+                        <button onclick="selectSize('S', this)"
+                            class="size-btn flex-1 py-4 text-[10px] font-bold border border-black/5 hover:border-black transition-all">S</button>
+                        <button onclick="selectSize('M', this)"
+                            class="size-btn flex-1 py-4 text-[10px] font-bold border border-black/5 hover:border-black transition-all">M</button>
+                        <button onclick="selectSize('L', this)"
+                            class="size-btn flex-1 py-4 text-[10px] font-bold border border-black bg-black text-white transition-all">L</button>
+                        <button onclick="selectSize('XL', this)"
+                            class="size-btn flex-1 py-4 text-[10px] font-bold border border-black/5 hover:border-black transition-all">XL</button>
+                    </div>
+                </div>
+
+                <button id="add-to-bag-btn"
+                    class="w-full py-6 bg-black text-white text-[10px] font-bold uppercase tracking-[0.4em] hover:opacity-80 transition-opacity">
+                    Add to System
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-[200] hidden opacity-0">
+        <div class="absolute inset-0 bg-black/5 transition-all" onclick="toggleCart(false)"></div>
+        <div id="cart-content"
+            class="absolute right-0 top-0 w-full max-w-md bg-white h-full p-12 flex flex-col translate-x-full shadow-2xl">
+            <div class="flex justify-between items-center mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-[0.4em]">Current System</h2>
+                <button onclick="toggleCart(false)" class="opacity-30 hover:opacity-100 transition-opacity"><svg
+                        class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 18L18 6M6 6l12 12" stroke-width="1.5" />
+                    </svg></button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto space-y-12 no-scrollbar"></div>
+
+            <div id="cart-footer" class="pt-12 border-t border-black/5 hidden">
+                <div class="flex justify-between font-bold uppercase text-[10px] tracking-widest mb-8">
+                    <span>Valuation</span>
+                    <span id="cart-subtotal">$0</span>
+                </div>
+                <button onclick="proceedToCheckout()"
+                    class="w-full py-6 bg-black text-white text-[10px] font-bold uppercase tracking-[0.4em] hover:opacity-80 transition-opacity">
+                    Proceed to Deployment
+                </button>
+            </div>
+
+            <div id="cart-empty-msg"
+                class="flex-1 flex items-center justify-center text-[10px] uppercase tracking-widest opacity-20">System
+                Empty</div>
+        </div>
+    </div>
+
+    <footer class="py-24 px-8 border-t border-black/5 bg-white">
+        <div class="max-w-[1800px] mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <div>
+                <h4 class="text-sm font-bold tracking-tighter uppercase mb-6">AXON™</h4>
+                <p class="text-[9px] text-black/30 font-bold uppercase tracking-[0.3em] leading-relaxed max-w-xs">
+                    Laboratory of Structural Apparel — Tokyo / London</p>
+            </div>
+            <div class="flex gap-16">
+                <div class="space-y-4">
+                    <p class="text-[9px] font-bold uppercase tracking-[0.3em] opacity-20">Index</p>
+                    <ul class="text-[9px] font-bold uppercase tracking-[0.2em] space-y-2">
+                        <li><button onclick="navigateTo('shop')" class="hover:opacity-40">Archive</button></li>
+                        <li class="hover:opacity-40 cursor-pointer">Protocol</li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-[9px] font-bold uppercase tracking-[0.3em] opacity-20">Communicate</p>
+                    <ul class="text-[9px] font-bold uppercase tracking-[0.2em] space-y-2">
+                        <li class="hover:opacity-40 cursor-pointer">Instagram</li>
+                        <li class="hover:opacity-40 cursor-pointer">Technical Support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const PRODUCTS = [
+            {
+                id: 101,
+                name: "Unit 01: Modular Parka",
+                category: "Outerwear",
+                price: 580,
+                image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&q=80&w=800",
+                description: "Three-layer breathable membrane. Fully taped seams. Asymmetrical front closure with modular venting systems."
+            },
+            {
+                id: 102,
+                name: "Unit 02: Compression Layer",
+                category: "Atelier",
+                price: 160,
+                image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&q=80&w=800",
+                description: "Seamless moisture-wicking knit. Engineered ventilation zones. High-stretch recovery for dynamic movement."
+            },
+            {
+                id: 103,
+                name: "Unit 03: Kinetic Trouser",
+                category: "Bottoms",
+                price: 340,
+                image: "https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?auto=format&fit=crop&q=80&w=800",
+                description: "Durable water-repellent (DWR) finish. Articulated knee construction for maximum range of motion."
+            },
+            {
+                id: 104,
+                name: "Unit 04: Slate Knit",
+                category: "Mid-Layer",
+                price: 290,
+                image: "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&q=80&w=800",
+                description: "Heavyweight recycled wool. Structured ribbing. Thermal management designed for urban environments."
+            },
+            {
+                id: 105,
+                name: "Unit 05: Transit Shell",
+                category: "Objects",
+                price: 210,
+                image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800",
+                description: "Lightweight weather-resistant accessory. Cross-body stabilization system. Interior tech-compartments."
+            }
+        ];
+
+        let cart = [];
+        let selectedSize = 'L';
+        let currentProduct = null;
+
+        function init() {
+            renderFeatured();
+            renderAllProducts();
+            setupIntersectionObserver();
+            updateCartUI();
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+            document.getElementById(pageId + '-view').classList.add('active');
+            window.scrollTo(0, 0);
+
+            // Navbar behavior
+            const nav = document.getElementById('navbar');
+            if (pageId === 'home') {
+                nav.classList.remove('bg-white', 'shadow-sm', 'py-6');
+                nav.classList.add('py-10');
+            } else {
+                nav.classList.add('bg-white', 'text-black', 'py-6', 'shadow-sm');
+                nav.classList.remove('py-10');
+            }
+
+            if (pageId === 'checkout') renderCheckoutSummary();
+            setTimeout(setupIntersectionObserver, 50);
+        }
+
+        function renderFeatured() {
+            const grid = document.getElementById('featured-grid');
+            grid.innerHTML = PRODUCTS.slice(0, 3).map(p => productCardHtml(p)).join('');
+        }
+
+        function renderAllProducts() {
+            const grid = document.getElementById('full-product-grid');
+            grid.innerHTML = PRODUCTS.map(p => productCardHtml(p)).join('');
+        }
+
+        function productCardHtml(p) {
+            return `
+                <div class="group cursor-explore reveal" onclick="openProductModal(${p.id})">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-[#F5F5F5] mb-6">
+                        <img src="${p.image}" class="w-full h-full object-cover grayscale img-pan" alt="${p.name}">
+                        <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                             <p class="text-[9px] font-bold uppercase tracking-widest bg-white px-3 py-1.5">View Unit</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-[10px] font-bold uppercase tracking-widest mb-1 opacity-70 group-hover:opacity-100 transition-opacity">${p.name}</h3>
+                            <p class="text-[9px] text-black/30 font-bold uppercase tracking-widest italic">${p.category}</p>
+                        </div>
+                        <p class="text-[10px] font-bold tracking-widest">$${p.price}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openProductModal(id) {
+            currentProduct = PRODUCTS.find(p => p.id === id);
+            selectedSize = 'L';
+
+            document.getElementById('modal-image').innerHTML = `<img src="${currentProduct.image}" class="w-full h-full object-cover grayscale" />`;
+            document.getElementById('modal-category').innerText = currentProduct.category;
+            document.getElementById('modal-name').innerText = currentProduct.name;
+            document.getElementById('modal-description').innerText = currentProduct.description;
+            document.getElementById('add-to-bag-btn').onclick = () => addToCart(currentProduct, selectedSize);
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => modal.classList.add('opacity-100'), 10);
+
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.className = 'size-btn flex-1 py-4 text-[10px] font-bold border border-black/5 hover:border-black transition-all';
+                if (btn.innerText === 'L') btn.className = 'size-btn flex-1 py-4 text-[10px] font-bold border border-black bg-black text-white transition-all';
+            });
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('opacity-100');
+            setTimeout(() => { modal.classList.remove('flex'); modal.classList.add('hidden'); }, 500);
+        }
+
+        function selectSize(size, btn) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(b => b.className = 'size-btn flex-1 py-4 text-[10px] font-bold border border-black/5 hover:border-black transition-all');
+            btn.className = 'size-btn flex-1 py-4 text-[10px] font-bold border border-black bg-black text-white transition-all';
+        }
+
+        function addToCart(product, size) {
+            const existing = cart.find(item => item.id === product.id && item.size === size);
+            if (existing) { existing.quantity += 1; } else { cart.push({ ...product, size, quantity: 1 }); }
+            closeProductModal();
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function updateQty(id, size, delta) {
+            const item = cart.find(i => i.id === id && i.size === size);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity < 1) { cart = cart.filter(i => !(i.id === id && i.size === size)); }
+            updateCartUI();
+            if (document.getElementById('checkout-view').classList.contains('active')) renderCheckoutSummary();
+        }
+
+        function toggleCart(show) {
+            const drawer = document.getElementById('cart-drawer');
+            const content = document.getElementById('cart-content');
+            if (show) {
+                drawer.classList.remove('hidden');
+                setTimeout(() => { drawer.classList.add('opacity-100'); content.classList.remove('translate-x-full'); }, 10);
+            } else {
+                drawer.classList.remove('opacity-100');
+                content.classList.add('translate-x-full');
+                setTimeout(() => { drawer.classList.add('hidden'); }, 600);
+            }
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('cart-subtotal').innerText = `$${total}`;
+
+            const itemsContainer = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                document.getElementById('cart-footer').classList.add('hidden');
+                document.getElementById('cart-empty-msg').classList.remove('hidden');
+                itemsContainer.innerHTML = '';
+            } else {
+                document.getElementById('cart-footer').classList.remove('hidden');
+                document.getElementById('cart-empty-msg').classList.add('hidden');
+                itemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-8 items-start">
+                        <div class="w-16 h-20 bg-stone-100 overflow-hidden flex-shrink-0">
+                            <img src="${item.image}" class="w-full h-full object-cover grayscale" />
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-[9px] font-bold uppercase tracking-widest opacity-60">${item.name}</h3>
+                            <p class="text-[9px] text-black/20 uppercase tracking-[0.2em] mt-1 mb-4">Size: ${item.size}</p>
+                            <div class="flex justify-between items-center">
+                                <div class="flex text-[9px] font-bold items-center gap-4">
+                                    <button onclick="updateQty(${item.id}, '${item.size}', -1)" class="opacity-20 hover:opacity-100 transition-opacity">Reduce</button>
+                                    <span>${item.quantity}</span>
+                                    <button onclick="updateQty(${item.id}, '${item.size}', 1)" class="opacity-20 hover:opacity-100 transition-opacity">Increase</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderCheckoutSummary() {
+            const container = document.getElementById('checkout-summary');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            container.innerHTML = `
+                <h3 class="text-[10px] font-bold uppercase tracking-widest mb-10 opacity-30">Deployment Summary</h3>
+                ${cart.map(item => `
+                    <div class="flex justify-between text-[10px] font-bold uppercase tracking-widest mb-6">
+                        <span>${item.name} x${item.quantity}</span>
+                        <span>$${item.price * item.quantity}</span>
+                    </div>
+                `).join('')}
+                <div class="h-[1px] w-full bg-black/5 my-8"></div>
+                <div class="flex justify-between font-bold text-lg uppercase tracking-tighter">
+                    <span>Valuation</span>
+                    <span>$${total}</span>
+                </div>
+            `;
+        }
+
+        function proceedToCheckout() { toggleCart(false); navigateTo('checkout'); }
+        function handleFinalize(e) { e.preventDefault(); cart = []; updateCartUI(); navigateTo('success'); }
+
+        function setupIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        window.onscroll = function () {
+            const nav = document.getElementById('navbar');
+            const isHome = document.getElementById('home-view').classList.contains('active');
+
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white', 'text-black', 'py-6', 'shadow-sm');
+                nav.classList.remove('py-10');
+            } else if (isHome) {
+                nav.classList.remove('bg-white', 'shadow-sm', 'py-6');
+                nav.classList.add('py-10');
+            }
+        };
+
+        window.onload = init;
+    </script>
+</body>
+
+</html>
